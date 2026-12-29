@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  integration:
     strategy:
       fail-fast: false
       matrix:
@@ -21,58 +21,28 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang-18 lld-18 libcrypt-dev libsodium-dev zstd lz4
-          INSTALL_BLOOD=1 bash scripts/build-linux.sh
-          bash scripts/smoke.sh
-          bash scripts/integration.sh
-      - name: Save tested images
+      - name: Pull and exercise published images
         run: |
-          version=$(jq -er .version versions.json)
-          docker save ghcr.io/bontempa/hemo-suite/{hemodock,hemofiles,hemovane}:"$version" | gzip -1 > dist/images-${{ matrix.arch }}.tar.gz
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: linux-${{ matrix.arch }}
-          path: dist/*.tar.gz
-          if-no-files-found: error
-          retention-days: 5
+          bash scripts/check-images.sh
+          docker compose --profile full pull
+          bash scripts/integration.sh
   release:
     if: github.repository == 'bontempa/hemo-suite' && github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
-    needs: build
+    needs: integration
     runs-on: ubuntu-24.04
     permissions:
-      packages: write
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: linux-*
-          merge-multiple: true
-          path: dist
-      - name: Publish tested image indexes and archives
+      - name: Release tested configuration
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(jq -er .version versions.json)
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $GITHUB_REF_NAME == v"$version" ]]
-          cd dist
-          sha256sum *.tar.gz > SHA256SUMS
-          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          for arch in amd64 arm64; do
-            docker load -i "images-$arch.tar.gz"
-            for app in hemodock hemofiles hemovane; do
-              image="ghcr.io/bontempa/hemo-suite/$app:$version"
-              [[ $(docker image inspect --format '{{.Architecture}}' "$image") == "$arch" ]]
-              docker tag "$image" "$image-$arch"
-              docker push "$image-$arch"
-            done
-          done
-          for app in hemodock hemofiles hemovane; do
-            image="ghcr.io/bontempa/hemo-suite/$app:$version"
-            docker buildx imagetools create -t "$image" "$image-amd64" "$image-arm64"
-          done
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Hemo Suite $version" --notes-file ../RELEASE.md SHA256SUMS *.tar.gz
+          archive="hemo-suite-$version.tar.gz"
+          git archive --format=tar.gz --prefix="hemo-suite-$version/" -o "$archive" HEAD -- compose.yaml .env.example examples versions.json LICENSE docs/installation.md SECURITY.md RELEASE.md
+          sha256sum "$archive" versions.json > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Hemo Suite $version" --notes-file RELEASE.md SHA256SUMS versions.json "$archive"

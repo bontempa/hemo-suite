@@ -1,12 +1,10 @@
 {
-  "version": "0.1.0",
-  "source": {
-    "hemodock": "af413aa7ba2cb7f5347e4acd43ee267ff7ffd198",
-    "hemofiles": "2a229bbf6c4fcfb1ccb0f5b8f2d0ba4eba72d684",
-    "hemovane": "9fab2bd9d90ac005373805e4079dd0a9a4616597"
-  },
   "images": {
+    "hemodock": "0.3.2@sha256:81b49eec4acc86c0deb1eb399b0ff5fccdd93969c80bb5968ac5d5d543f472a6",
+    "hemofiles": "0.1.0@sha256:e0af16fe06289a2856a30c195cf39e4f2c32d478bdefce463b80cfbce9bbbe24",
     "hemogate-proxy": "0.1.1@sha256:788f4365b547c89378740bbcdba725d0371a1d396fa6e7c90c2be3fde07e7b53",
-    "hemoscout": "1.0.0@sha256:c46e7db9a5489309fa800fedfd65a392c250fb0f9c2f1f565b7571c59320ccb9"
-  }
+    "hemoscout": "1.0.0@sha256:c46e7db9a5489309fa800fedfd65a392c250fb0f9c2f1f565b7571c59320ccb9",
+    "hemovane": "0.3.0@sha256:16cf8fa23399c95770a69849c082246ea2fcda217618714b039445af537545bf"
+  },
+  "version": "0.2.0"
 }

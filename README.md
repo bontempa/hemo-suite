@@ -2,7 +2,7 @@
 
 Five self-hosted tools for one Linux server. Pick the job you need today. Each app works on its own, without a central dashboard or a shared database.
 
-[Installation](docs/installation.md) · [Release downloads](https://github.com/bontempa/hemo-suite/releases/tag/v0.1.0) · [CPU, memory and image sizes](docs/footprint.md)
+[Installation](docs/installation.md) · [Release downloads](https://github.com/bontempa/hemo-suite/releases/latest) · [CPU, memory and image sizes](docs/footprint.md)
 
 ## Try it on Linux
 
@@ -21,7 +21,7 @@ To add [sample files](docs/installation.md#browse-sample-files) or the [Docker d
 
 [![Preview of Hemovane, Hemodock, Hemofiles and Hemoscout](assets/hero.webp)](docs/gallery.md)
 
-[Explore the screenshots](docs/gallery.md) · [Watch the 9-second tour](assets/tour.gif) · [Build from source](packaging/README.md)
+[Explore the screenshots](docs/gallery.md) · [Watch the 9-second tour](assets/tour.gif) · [App releases](#app-releases)
 
 | I want to… | Start here |
 | --- | --- |
@@ -36,6 +36,12 @@ To add [sample files](docs/installation.md#browse-sample-files) or the [Docker d
 For a file manager, try Hemofiles with its sample directory before sharing a disk. For a server overview, run Hemovane natively so it can see host processes. For media automation, start Hemoscout with its Compose example and preview the backlog before enabling searches.
 
 Keep the tools local while you set them up. Each has its own access controls. HemoGate provides HTTPS, not a shared login. See [security](SECURITY.md) before granting access to your files or Docker daemon.
+
+## App releases
+
+Each app builds and publishes its own images and binaries. For a standalone install, download directly from [Dock](https://github.com/bontempa/hemodock/releases), [Files](https://github.com/bontempa/hemofiles/releases), [Gate](https://github.com/bontempa/hemogate/releases), [Scout](https://github.com/bontempa/hemoscout/releases) or [Vane](https://github.com/bontempa/hemovane/releases). Build instructions live with each app.
+
+Suite releases contain just the configuration, examples and [tested image versions](versions.json). The Compose file pins the exact images, so a new app release does not silently change your installation. For upgrades from 0.1.0, read the [migration notes](RELEASE.md).
 
 ## Development
 

@@ -1,5 +1,5 @@
-Five local Linux demos with independent profiles. Start with the monitor, then add file browsing, Docker, media scheduling or a local HTTPS proxy. See [installation](https://github.com/bontempa/hemo-suite/blob/v0.1.0/docs/installation.md) for permission requirements and setup.
+Hemo Suite 0.2.0 installs five independently released applications. Each image is pinned by its multi-platform digest. The suite tests these versions together on Linux AMD64 and ARM64. It no longer builds or republishes app binaries or images.
 
-The images archive for your architecture contains Dock, Files and Vane. Load it using `docker load -i images-amd64.tar.gz` (substitute `arm64` as appropriate). Scout and Gate use their upstream images. Individual native archives contain the Linux executable and assets; extract each and run the binary from its own directory. Verify downloads against SHA256SUMS.
+Extract the configuration archive, enter its directory, copy `.env.example` to `.env` and run `docker compose up -d --wait` for the monitor. See `docs/installation.md` for other profiles. Get standalone binaries from the individual app releases.
 
-This is a local preview. No shared login, automatic certificate provisioning, Docker socket or host disks by default.
+**From 0.1.0:** keep the same Compose project name, back up app state, and remove old `HEMODOCK_IMAGE`, `HEMOFILES_IMAGE` and `HEMOVANE_IMAGE` overrides to pick up the new defaults. Keep your existing `local/` directory and volumes. No Docker socket or host disks are granted by default. Authentication remains per app.

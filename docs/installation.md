@@ -16,7 +16,7 @@ curl --noproxy '*' -fsS http://127.0.0.1:61209/healthz
 
 Open <http://127.0.0.1:61209/>. The demo does not open a Docker socket, mount a host data directory, or persist metrics. Some kernel counters describe the host, while process, mount and network views are constrained by the container. This is not a complete host monitor. No password is configured: keep it local. For full host readings, privileged hardware collectors, or persistent history, see the [Hemovane documentation](https://github.com/bontempa/hemovane#use).
 
-`.env.example` selects the `monitor` profile. Without that file, explicitly name a service (for example, `docker compose up -d --wait hemovane`) or select a profile. Explicit service targets start only the named services in this bundle. To pick host ports or use locally built images, edit `.env`. No credentials belong in that file. The `hemo-suite` image tags must be published or built locally before they can be used; the Scout and Gate images come from their own upstream packages.
+`.env.example` selects the `monitor` profile. Without that file, explicitly name a service (for example, `docker compose up -d --wait hemovane`) or select a profile. Explicit service targets start only the named services in this bundle. To pick host ports or use locally built images, edit `.env`. No credentials belong in that file. All five images come from the individual apps. The [version manifest](../versions.json) records the tested combination. An image override replaces the pin for that app.
 
 | Profile | Service | Default local URL | Before first start |
 | --- | --- | --- | --- |

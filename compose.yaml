@@ -15,7 +15,7 @@ x-healthcheck: &healthcheck
 services:
   hemofiles:
     <<: *local-service
-    image: ${HEMOFILES_IMAGE:-ghcr.io/bontempa/hemo-suite/hemofiles:0.1.0}
+    image: ${HEMOFILES_IMAGE:-ghcr.io/bontempa/hemofiles:0.1.0@sha256:e0af16fe06289a2856a30c195cf39e4f2c32d478bdefce463b80cfbce9bbbe24}
     profiles: [files, full]
     # The token listener checks that BOTH endpoints are 127.0.0.1.
     network_mode: host
@@ -33,7 +33,7 @@ services:
 
   hemovane:
     <<: *local-service
-    image: ${HEMOVANE_IMAGE:-ghcr.io/bontempa/hemo-suite/hemovane:0.1.0}
+    image: ${HEMOVANE_IMAGE:-ghcr.io/bontempa/hemovane:0.3.0@sha256:16cf8fa23399c95770a69849c082246ea2fcda217618714b039445af537545bf}
     profiles: [monitor, full]
     ports:
       - "127.0.0.1:${HEMOVANE_PORT:-61209}:61209"
@@ -51,7 +51,7 @@ services:
 
   hemodock:
     <<: *local-service
-    image: ${HEMODOCK_IMAGE:-ghcr.io/bontempa/hemo-suite/hemodock:0.1.0}
+    image: ${HEMODOCK_IMAGE:-ghcr.io/bontempa/hemodock:0.3.2@sha256:81b49eec4acc86c0deb1eb399b0ff5fccdd93969c80bb5968ac5d5d543f472a6}
     profiles: [dock, full]
     ports:
       - "127.0.0.1:${HEMODOCK_PORT:-9121}:9121"
