@@ -2,6 +2,10 @@
 
 Five self-hosted tools for one Linux server. Pick the job you need today. Each app works on its own, without a central dashboard or a shared database.
 
+[![Preview of Hemovane, Hemodock, Hemofiles and Hemoscout](assets/hero.webp)](docs/gallery.md)
+
+[Explore the screenshots](docs/gallery.md) · [Watch the 9-second tour](assets/tour.gif) · [Build from source](packaging/README.md)
+
 | I want to… | Start here |
 | --- | --- |
 | Inspect containers and manage Compose stacks | [Hemodock](https://github.com/bontempa/hemodock#quick-start) |
