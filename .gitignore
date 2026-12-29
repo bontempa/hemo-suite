@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+local/
+dist/
+*.pem
+*.key
+*.crt
+compose.override.yaml
