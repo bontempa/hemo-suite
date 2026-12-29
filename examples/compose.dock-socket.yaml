@@ -1,0 +1,14 @@
+# Opt-in only: Docker API access is effectively host-root authority.
+services:
+  hemodock:
+    environment:
+      HEMODOCK_SOCKET: /var/run/docker.sock
+    group_add:
+      - "${HEMODOCK_SOCKET_GID:?set the numeric group owning the Docker socket}"
+    volumes:
+      - type: bind
+        source: "${HEMODOCK_SOCKET:?set the absolute path to the reviewed Docker socket}"
+        target: /var/run/docker.sock
+        read_only: true
+        bind:
+          create_host_path: false

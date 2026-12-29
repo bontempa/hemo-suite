@@ -1,0 +1,106 @@
+name: hemo-suite
+
+x-local-service: &local-service
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-healthcheck: &healthcheck
+  interval: 30s
+  timeout: 5s
+  start_period: 10s
+  retries: 3
+
+services:
+  hemofiles:
+    <<: *local-service
+    image: ${HEMOFILES_IMAGE:-ghcr.io/bontempa/hemo-suite/hemofiles:0.1.0}
+    profiles: [files, full]
+    # The token listener checks that BOTH endpoints are 127.0.0.1.
+    network_mode: host
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, curl, --noproxy, "*", -fsS, "http://127.0.0.1:8765/healthz"]
+    volumes:
+      - hemofiles-state:/state
+      - type: bind
+        source: ./examples/files
+        target: /state/demo
+        read_only: true
+        bind:
+          create_host_path: false
+
+  hemovane:
+    <<: *local-service
+    image: ${HEMOVANE_IMAGE:-ghcr.io/bontempa/hemo-suite/hemovane:0.1.0}
+    profiles: [monitor, full]
+    ports:
+      - "127.0.0.1:${HEMOVANE_PORT:-61209}:61209"
+    networks: [monitor]
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, curl, --noproxy, "*", -fsS, "http://127.0.0.1:61209/healthz"]
+    volumes:
+      - type: bind
+        source: ./examples/hemovane.conf
+        target: /etc/hemovane.conf
+        read_only: true
+        bind:
+          create_host_path: false
+
+  hemodock:
+    <<: *local-service
+    image: ${HEMODOCK_IMAGE:-ghcr.io/bontempa/hemo-suite/hemodock:0.1.0}
+    profiles: [dock, full]
+    ports:
+      - "127.0.0.1:${HEMODOCK_PORT:-9121}:9121"
+    networks: [dock]
+    tmpfs:
+      - /tmp:mode=1777,size=32m
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, curl, --noproxy, "*", -fsS, "http://127.0.0.1:9121/health"]
+    volumes:
+      - hemodock-state:/state
+
+  hemoscout:
+    <<: *local-service
+    image: ${HEMOSCOUT_IMAGE:-ghcr.io/bontempa/hemoscout:1.0.0@sha256:c46e7db9a5489309fa800fedfd65a392c250fb0f9c2f1f565b7571c59320ccb9}
+    profiles: [scout, full]
+    # No command: the published entrypoint initializes /config, then serves.
+    ports:
+      - "127.0.0.1:${HEMOSCOUT_PORT:-8877}:8877"
+    networks: [scout]
+    tmpfs:
+      - /tmp:mode=1777,size=32m
+    volumes:
+      - type: bind
+        source: ./local/hemoscout
+        target: /config
+        bind:
+          create_host_path: false
+
+  hemogate:
+    <<: *local-service
+    image: ${HEMOGATE_IMAGE:-ghcr.io/bontempa/hemogate-proxy:0.1.1@sha256:788f4365b547c89378740bbcdba725d0371a1d396fa6e7c90c2be3fde07e7b53}
+    profiles: [gate, full]
+    # Standalone mode accepts only literal loopback addresses at both ends.
+    network_mode: host
+    command: ["127.0.0.1", "${HEMOGATE_PORT:-19443}", "gate.test:${HEMOGATE_PORT:-19443}", "127.0.0.1", "${HEMOGATE_UPSTREAM_PORT:-61209}", /tls/cert.pem, /tls/key.pem]
+    volumes:
+      - type: bind
+        source: ./local/hemogate
+        target: /tls
+        read_only: true
+        bind:
+          create_host_path: false
+
+networks:
+  monitor: {}
+  dock: {}
+  scout: {}
+
+volumes:
+  hemofiles-state: {}
+  hemodock-state: {}
