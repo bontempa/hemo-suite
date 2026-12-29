@@ -2,6 +2,23 @@
 
 Five self-hosted tools for one Linux server. Pick the job you need today. Each app works on its own, without a central dashboard or a shared database.
 
+[Installation](docs/installation.md) · [Release downloads](https://github.com/bontempa/hemo-suite/releases/tag/v0.1.0) · [CPU, memory and image sizes](docs/footprint.md)
+
+## Try it on Linux
+
+With Docker Engine 28+ and the Compose plugin on AMD64 or ARM64:
+
+```sh
+git clone https://github.com/bontempa/hemo-suite.git
+cd hemo-suite
+cp .env.example .env
+docker compose up -d --wait
+```
+
+Open **<http://127.0.0.1:61209/>** on the same machine. This starts only Hemovane, with a container view and no password. Keep it on a trusted machine. Stop with `docker compose down`.
+
+To add [sample files](docs/installation.md#browse-sample-files) or the [Docker dashboard](docs/installation.md#open-the-docker-dashboard-without-a-socket), follow the token instructions. The [full profile](docs/installation.md#run-or-stop-all-five) also needs a Scout directory and a Gate certificate. Nothing mounts your disks or Docker socket by default.
+
 [![Preview of Hemovane, Hemodock, Hemofiles and Hemoscout](assets/hero.webp)](docs/gallery.md)
 
 [Explore the screenshots](docs/gallery.md) · [Watch the 9-second tour](assets/tour.gif) · [Build from source](packaging/README.md)
