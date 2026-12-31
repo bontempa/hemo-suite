@@ -43,6 +43,6 @@ jobs:
           version=$(jq -er .version versions.json)
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $GITHUB_REF_NAME == v"$version" ]]
           archive="hemo-suite-$version.tar.gz"
-          git archive --format=tar.gz --prefix="hemo-suite-$version/" -o "$archive" HEAD -- compose.yaml .env.example examples versions.json LICENSE docs/installation.md SECURITY.md RELEASE.md
+          git archive --format=tar.gz --prefix="hemo-suite-$version/" -o "$archive" HEAD -- compose.yaml .env.example examples versions.json LICENSE docs/installation.md SECURITY.md RELEASE.md scripts/start-full.sh
           sha256sum "$archive" versions.json > SHA256SUMS
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "Hemo Suite $version" --notes-file RELEASE.md SHA256SUMS versions.json "$archive"

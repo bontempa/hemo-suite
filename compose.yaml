@@ -33,7 +33,7 @@ services:
 
   hemovane:
     <<: *local-service
-    image: ${HEMOVANE_IMAGE:-ghcr.io/bontempa/hemovane:0.3.0@sha256:16cf8fa23399c95770a69849c082246ea2fcda217618714b039445af537545bf}
+    image: ${HEMOVANE_IMAGE:-ghcr.io/bontempa/hemovane:0.4.0@sha256:0eb86ea341ce08dbb92b63a7f13b920258cbe9721e143b97ca8c2d3d5065477c}
     profiles: [monitor, full]
     ports:
       - "127.0.0.1:${HEMOVANE_PORT:-61209}:61209"
@@ -51,7 +51,7 @@ services:
 
   hemodock:
     <<: *local-service
-    image: ${HEMODOCK_IMAGE:-ghcr.io/bontempa/hemodock:0.3.2@sha256:81b49eec4acc86c0deb1eb399b0ff5fccdd93969c80bb5968ac5d5d543f472a6}
+    image: ${HEMODOCK_IMAGE:-ghcr.io/bontempa/hemodock:0.4.2@sha256:d6bdb5059dc681ae6be7812b8d619ee8596218d9a7e74a89bcc97f024adca7d1}
     profiles: [dock, full]
     ports:
       - "127.0.0.1:${HEMODOCK_PORT:-9121}:9121"

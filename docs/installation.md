@@ -25,7 +25,7 @@ Open <http://127.0.0.1:61209/>. The demo does not open a Docker socket, mount a 
 | `dock` | `hemodock` | `http://127.0.0.1:9121/` | None; generates a token |
 | `scout` | `hemoscout` | `http://127.0.0.1:8877/` | Private config/state directory; choose a password after start |
 | `gate` | `hemogate` | `https://gate.test:19443/` | Demo TLS certificate and an HTTP upstream on host loopback |
-| `full` | All five | Same as above | All of the above |
+| `full` | All five | Same as above | Run `bash scripts/start-full.sh`; it prepares the prerequisites and starts all five |
 
 ## Browse sample files
 
@@ -77,13 +77,13 @@ Open <http://127.0.0.1:8877/> and choose a password of at least 10 characters im
 
 ## Put demo HTTPS in front of the monitor
 
-Create a one-day, self-signed certificate for `gate.test`. Keep the key private. This is for the curl demo only; do not install the certificate as a system trust anchor.
+Create a 30-day, self-signed certificate for `gate.test`. Keep the key private. This is for the curl demo only; do not install the certificate as a system trust anchor. The full-stack launcher generates the same certificate when it is missing.
 
 ```sh
 install -d -m 0700 local
 mkdir -m 0755 local/hemogate
 (umask 077; openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
-  -nodes -days 1 -subj /CN=gate.test -addext subjectAltName=DNS:gate.test \
+  -nodes -days 30 -subj /CN=gate.test -addext subjectAltName=DNS:gate.test \
   -keyout local/hemogate/key.pem -out local/hemogate/cert.pem)
 chmod 0644 local/hemogate/cert.pem
 sudo chown 10001:10001 local/hemogate/key.pem
@@ -97,14 +97,22 @@ The health response belongs to Hemovane and verifies the proxy path. Gate does n
 
 ## Run or stop all five
 
-After creating the Scout config directory and the Gate certificate as shown above, `full` starts the same limited demos, not privileged integrations:
+From the checkout or extracted configuration archive, run:
 
 ```sh
-docker compose --profile full config --services
-docker compose --profile full up -d --wait
-docker compose --profile full ps
-# When finished:
-docker compose --profile full down
+bash scripts/start-full.sh
 ```
 
-Plain `down` preserves the Files and Dock named volumes as well as the Scout state and Gate certificate in `local/`. Do not use `down --volumes` unless you mean to discard both named volumes, including their tokens. Keep `local/` private and out of Git. Back up Dock and Scout state separately before updating their images. If a profile fails to start, inspect `docker compose logs SERVICE` and check for a conflicting host port, a missing bind source, or incorrect ownership on private files. If you use a different port, use it in the corresponding probe URLs as well.
+The launcher checks Docker Engine 28+, the Compose plugin, `curl`, OpenSSL, the rootful/no-userns daemon requirement and the AMD64/ARM64 architecture. It copies `.env.example` to `.env` only when `.env` is missing, creates `local/` and the private `local/hemoscout` directory owned by `10001:10001` with mode `0700`, and creates `local/hemogate` plus a 30-day self-signed certificate for `gate.test` only when both certificate and key are absent. Existing certificate, key and state are validated but never overwritten. It calls `sudo` only to validate an existing private key that the caller cannot read, or when ownership or permissions under `local/` need changing. It then renders and checks `compose.yaml` for a socket, privileged mode or host PID namespace, runs `docker compose -f compose.yaml --profile full up -d --wait --wait-timeout 120`, and probes all five health endpoints. If an existing certificate is expired, mismatched or missing its key, remove `local/hemogate/cert.pem` and `local/hemogate/key.pem` and rerun.
+
+`full` starts the same limited demos, not privileged integrations. It still mounts no host data disks and opens no Docker socket. To prepare the same prerequisites by hand, follow the Hemoscout and HemoGate sections above, then:
+
+```sh
+docker compose -f compose.yaml --profile full config --services
+docker compose -f compose.yaml --profile full up -d --wait
+docker compose -f compose.yaml --profile full ps
+# When finished:
+docker compose -f compose.yaml --profile full down
+```
+
+Plain `down` preserves the Files and Dock named volumes as well as the Scout state and Gate certificate in `local/`. Do not use `down --volumes` unless you mean to discard both named volumes, including their tokens. Keep `local/` private and out of Git. Back up Dock and Scout state separately before updating their images. If a profile fails to start, inspect `docker compose -f compose.yaml --profile full logs SERVICE` and check for a conflicting host port, a missing bind source, or incorrect ownership on private files. The launcher reads host-port overrides from the shell or `.env` for its probes; if you use a different port manually, use it in the corresponding probe URLs as well.

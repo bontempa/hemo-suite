@@ -17,7 +17,15 @@ docker compose up -d --wait
 
 Open **<http://127.0.0.1:61209/>** on the same machine. This starts only Hemovane, with a container view and no password. Keep it on a trusted machine. Stop with `docker compose down`.
 
-To add [sample files](docs/installation.md#browse-sample-files) or the [Docker dashboard](docs/installation.md#open-the-docker-dashboard-without-a-socket), follow the token instructions. The [full profile](docs/installation.md#run-or-stop-all-five) also needs a Scout directory and a Gate certificate. Nothing mounts your disks or Docker socket by default.
+To launch all five limited demos with one command, including a private Scout config directory and a generated demo Gate certificate under `local/`:
+
+```sh
+bash scripts/start-full.sh
+```
+
+The launcher checks its prerequisites, never overwrites existing state, and still attaches no Docker socket and mounts no host data disk. Stop with `docker compose --profile full down`.
+
+To add [sample files](docs/installation.md#browse-sample-files) or the [Docker dashboard](docs/installation.md#open-the-docker-dashboard-without-a-socket) individually, follow the token instructions. The [full profile](docs/installation.md#run-or-stop-all-five) starts all five demos with one command. Nothing mounts your disks or Docker socket by default.
 
 [![Preview of Hemovane, Hemodock, Hemofiles and Hemoscout](assets/hero.webp)](docs/gallery.md)
 
@@ -41,7 +49,7 @@ Keep the tools local while you set them up. Each has its own access controls. He
 
 Each app builds and publishes its own images and binaries. For a standalone install, download directly from [Dock](https://github.com/bontempa/hemodock/releases), [Files](https://github.com/bontempa/hemofiles/releases), [Gate](https://github.com/bontempa/hemogate/releases), [Scout](https://github.com/bontempa/hemoscout/releases) or [Vane](https://github.com/bontempa/hemovane/releases). Build instructions live with each app.
 
-Suite releases contain just the configuration, examples and [tested image versions](versions.json). The Compose file pins the exact images, so a new app release does not silently change your installation. For upgrades from 0.1.0, read the [migration notes](RELEASE.md).
+Suite releases contain just the configuration, examples and [tested image versions](versions.json). The Compose file pins the exact images, so a new app release does not silently change your installation. For upgrades, read the [release and migration notes](RELEASE.md).
 
 ## Development
 
