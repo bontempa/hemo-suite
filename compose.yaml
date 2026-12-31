@@ -15,7 +15,7 @@ x-healthcheck: &healthcheck
 services:
   hemofiles:
     <<: *local-service
-    image: ${HEMOFILES_IMAGE:-ghcr.io/bontempa/hemofiles:0.1.0@sha256:e0af16fe06289a2856a30c195cf39e4f2c32d478bdefce463b80cfbce9bbbe24}
+    image: ${HEMOFILES_IMAGE:-ghcr.io/bontempa/hemofiles:0.1.1@sha256:1c8cd355c0f08a4c227f4ab1d48e95911c043b5834d8465a0d78ea6543f713f8}
     profiles: [files, full]
     # The token listener checks that BOTH endpoints are 127.0.0.1.
     network_mode: host
@@ -33,7 +33,7 @@ services:
 
   hemovane:
     <<: *local-service
-    image: ${HEMOVANE_IMAGE:-ghcr.io/bontempa/hemovane:0.4.0@sha256:0eb86ea341ce08dbb92b63a7f13b920258cbe9721e143b97ca8c2d3d5065477c}
+    image: ${HEMOVANE_IMAGE:-ghcr.io/bontempa/hemovane:0.4.1@sha256:88a6f4c72c3f39828749d76c2dd1121bf3bf55b291794d16cda39deafd99656f}
     profiles: [monitor, full]
     ports:
       - "127.0.0.1:${HEMOVANE_PORT:-61209}:61209"
@@ -51,7 +51,7 @@ services:
 
   hemodock:
     <<: *local-service
-    image: ${HEMODOCK_IMAGE:-ghcr.io/bontempa/hemodock:0.4.2@sha256:d6bdb5059dc681ae6be7812b8d619ee8596218d9a7e74a89bcc97f024adca7d1}
+    image: ${HEMODOCK_IMAGE:-ghcr.io/bontempa/hemodock:0.4.3@sha256:02802796decafe4e9e832f81a3ae0307c9b2fd5b77afc3aa0d205340553767f9}
     profiles: [dock, full]
     ports:
       - "127.0.0.1:${HEMODOCK_PORT:-9121}:9121"
@@ -66,7 +66,7 @@ services:
 
   hemoscout:
     <<: *local-service
-    image: ${HEMOSCOUT_IMAGE:-ghcr.io/bontempa/hemoscout:1.0.0@sha256:c46e7db9a5489309fa800fedfd65a392c250fb0f9c2f1f565b7571c59320ccb9}
+    image: ${HEMOSCOUT_IMAGE:-ghcr.io/bontempa/hemoscout:1.0.1@sha256:4121c2765c5fc59d58b79a74d8146f96239c7f8a8b99f3f78713712e2477a3a0}
     profiles: [scout, full]
     # No command: the published entrypoint initializes /config, then serves.
     ports:
@@ -83,7 +83,7 @@ services:
 
   hemogate:
     <<: *local-service
-    image: ${HEMOGATE_IMAGE:-ghcr.io/bontempa/hemogate-proxy:0.1.1@sha256:788f4365b547c89378740bbcdba725d0371a1d396fa6e7c90c2be3fde07e7b53}
+    image: ${HEMOGATE_IMAGE:-ghcr.io/bontempa/hemogate-proxy:0.1.2@sha256:a8bbe810dd540fed80a43bd0f724df33c429672a382375a6add210cb14ea90f2}
     profiles: [gate, full]
     # Standalone mode accepts only literal loopback addresses at both ends.
     network_mode: host

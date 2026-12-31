@@ -1,6 +1,8 @@
-# Hemo Suite 0.3.0
+# Hemo Suite 0.3.1
 
-Hemo Suite 0.3.0 is a configuration-only release. It installs five independently released applications, each pinned by its multi-platform digest in `versions.json` and `compose.yaml`. The suite tests this combination on Linux AMD64 and ARM64. Images and standalone binaries come from the individual app releases; the suite does not build or republish them.
+This update speeds up file seeking and search, reduces background requests in Dock, and cuts repeated work in Scout and Vane. Files, Dock, Vane and Gate include the updated shared browser module.
+
+Hemo Suite 0.3.1 is a configuration-only release. It installs five independently released applications, each pinned by its multi-platform digest in `versions.json` and `compose.yaml`. The suite tests this combination on Linux AMD64 and ARM64. Images and standalone binaries come from the individual app releases; the suite does not build or republish them.
 
 ## Quick start
 
@@ -25,4 +27,4 @@ The script never overwrites an existing `.env`, certificate or private state dir
 
 ## Upgrades
 
-From 0.2.0 or 0.1.0, keep the same Compose project name, back up app state, keep `local/` and existing named volumes, and replace the suite configuration files with this release. Remove old `HEMODOCK_IMAGE`, `HEMOFILES_IMAGE` and `HEMOVANE_IMAGE` overrides to pick up the defaults pinned by this release. Authentication remains per app. No Docker socket or host disks are granted by default; see `docs/installation.md` for the explicit socket override.
+From 0.3.0, 0.2.0 or 0.1.0, keep the same Compose project name, back up app state, keep `local/` and existing named volumes, and replace the suite configuration files with this release. Remove old `HEMODOCK_IMAGE`, `HEMOFILES_IMAGE` and `HEMOVANE_IMAGE` overrides to pick up the defaults pinned by this release. Authentication remains per app. No Docker socket or host disks are granted by default; see `docs/installation.md` for the explicit socket override.
