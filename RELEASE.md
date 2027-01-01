@@ -1,8 +1,8 @@
-# Hemo Suite 0.3.2
+# Hemo Suite 0.4.0
 
-Files speeds up checksum calculation for downloads and resumes. Scout batches ordered backlog requests and verifies history while reading it. Dock avoids repeated history conversions, and Vane parses host snapshots in one pass. Gate stays at 0.1.2.
+HemoIndex 0.1.0 joins the suite as an optional Newznab gateway for Sonarr and Radarr. Its first image supports Linux AMD64 and requires an imported database. See [the separate Compose setup](docs/installation.md#optional-hemoindex). Neither the default launch nor `full` starts HemoIndex.
 
-Hemo Suite 0.3.2 is a configuration-only release. It installs five independently released applications, each pinned by its multi-platform digest in `versions.json` and `compose.yaml`. The suite tests this combination on Linux AMD64 and ARM64. Images and standalone binaries come from the individual app releases; the suite does not build or republish them.
+The original five apps keep their existing versions and multi-platform image digests in `versions.json` and `compose.yaml`. The optional gateway has its own image pin in `examples/compose.hemoindex.yaml`. This configuration release does not rebuild or republish app binaries.
 
 ## Quick start
 

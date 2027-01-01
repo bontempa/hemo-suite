@@ -27,6 +27,31 @@ Open <http://127.0.0.1:61209/>. The demo does not open a Docker socket, mount a 
 | `gate` | `hemogate` | `https://gate.test:19443/` | Demo TLS certificate and an HTTP upstream on host loopback |
 | `full` | All five | Same as above | Run `bash scripts/start-full.sh`; it prepares the prerequisites and starts all five |
 
+## Optional HemoIndex
+
+[HemoIndex](https://github.com/bontempa/hemoindex) is an independent, opt-in service. It is not included in the default monitor or the `full` five-app profile. Its [standalone Compose file](../examples/compose.hemoindex.yaml) uses a separate project; do not merge it with the suite Compose file. It publishes only to host loopback. Loopback does not protect against other local users; remote access needs a separately secured arrangement.
+
+Start with an imported `hemoindex.db` in a private state directory and a separate key file on the Docker daemon host, following the HemoIndex documentation for key creation, configuration, security and backup. The container runs as UID/GID 65532: it must be able to traverse the paths, read the key and write the state directory, including SQLite journal/WAL files. Keep the key outside Git and back it up separately. Never run multiple writers against the same state directory.
+
+Set these variables in your shell or a protected local environment file (do not commit it):
+
+```sh
+export HEMOINDEX_DATA_DIR=/absolute/path/to/private-state
+export HEMOINDEX_KEY_FILE=/absolute/path/to/private-key
+export HEMOINDEX_PORT=9876
+export HEMOINDEX_ORIGIN=http://127.0.0.1:9876
+```
+
+Set the origin to the exact browser-facing scheme, host and port. If the port changes, change the origin to match. From the suite root:
+
+```sh
+docker compose -p hemoindex -f examples/compose.hemoindex.yaml config
+docker compose -p hemoindex -f examples/compose.hemoindex.yaml up -d
+docker compose -p hemoindex -f examples/compose.hemoindex.yaml ps
+```
+
+The separate file uses a read-only root, dropped capabilities and a read-only key mount. `config` validates the Compose model, not permissions, readiness or connectivity. Stopping this project does not stop the suite; preserve its state. See the HemoIndex documentation for its access model before use.
+
 ## Browse sample files
 
 Hemofiles creates a private token on its named volume the first time it starts. Run the following, then use the token in your browser. Keep it out of logs and chat.

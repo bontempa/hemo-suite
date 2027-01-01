@@ -1,6 +1,6 @@
 # Hemo Suite
 
-Five self-hosted tools for one Linux server. Pick the job you need today. Each app works on its own, without a central dashboard or a shared database.
+Five self-hosted tools for one Linux server, plus optional [HemoIndex](https://github.com/bontempa/hemoindex). Pick the job you need today. Each app works on its own, without a central dashboard or a shared database.
 
 [Installation](docs/installation.md) · [Release downloads](https://github.com/bontempa/hemo-suite/releases/latest) · [CPU, memory and image sizes](docs/footprint.md)
 
@@ -37,6 +37,7 @@ To add [sample files](docs/installation.md#browse-sample-files) or the [Docker d
 | Browse, search and transfer files from a phone or computer | [Hemofiles](https://github.com/bontempa/hemofiles#try-it) |
 | Watch CPU, memory, disks and processes | [Hemovane](https://github.com/bontempa/hemovane#use) |
 | Schedule limited searches for missing media | [Hemoscout](https://github.com/bontempa/hemoscout#start-with-docker-compose) |
+| Run an optional indexer service | [HemoIndex](docs/installation.md#optional-hemoindex) |
 | Put HTTPS in front of a local HTTP service | [HemoGate](https://github.com/bontempa/hemogate) |
 
 ## Start with one app

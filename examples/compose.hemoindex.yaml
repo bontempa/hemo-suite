@@ -1,0 +1,22 @@
+# Opt-in standalone project; never merged into the default suite boot matrix.
+services:
+  hemoindex:
+    image: ghcr.io/bontempa/hemoindex:0.1.0@sha256:412389987f11045bb6ae6e0ac034cc6cfbdd0f5d88503b3840f42d6871b3e250
+    user: '65532:65532'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${HEMOINDEX_PORT:-9876}:9876'
+    command: ['serve', '/data/hemoindex.db', '0.0.0.0', '9876', '${HEMOINDEX_ORIGIN:?set HEMOINDEX_ORIGIN}', '/run/secrets/hemoindex-key']
+    volumes:
+      - type: bind
+        source: ${HEMOINDEX_DATA_DIR:?set HEMOINDEX_DATA_DIR}
+        target: /data
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${HEMOINDEX_KEY_FILE:?set HEMOINDEX_KEY_FILE}
+        target: /run/secrets/hemoindex-key
+        read_only: true
+        bind: {create_host_path: false}
